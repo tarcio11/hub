@@ -150,12 +150,13 @@ export const getSectionBySlug = cache(
 );
 
 const MOCK_SUB_ITEMS: SubItem[] = [
-  // Engenharia (id: '1')
+  // ─── Engenharia (id: '1') — showcase: 3 grupos, 3 docs + 4 links ───────────
   {
     id: "sub-1",
     sectionId: "1",
     title: "Guia de Arquitetura do Sistema",
     type: "document",
+    group: "Documentação",
     displayOrder: 1,
     status: "active",
     content: `# Arquitetura do Sistema
@@ -206,6 +207,7 @@ export class User {
     sectionId: "1",
     title: "Boas Práticas de Code Review",
     type: "document",
+    group: "Documentação",
     displayOrder: 2,
     status: "active",
     content: `# Boas Práticas de Code Review
@@ -236,20 +238,143 @@ export class User {
 > Um bom code review é uma conversa, não um julgamento.`,
   },
   {
+    id: "sub-eng-3",
+    sectionId: "1",
+    title: "Padrões de API REST",
+    type: "document",
+    group: "Documentação",
+    displayOrder: 3,
+    status: "active",
+    content: `# Padrões de API REST
+
+## Convenções de Naming
+
+- Substantivos no plural para recursos: \`/users\`, \`/orders\`
+- Snake_case para query params: \`?page_size=20\`
+- camelCase para JSON bodies: \`{ "userId": "123" }\`
+
+## Códigos HTTP
+
+| Código | Quando usar |
+|--------|------------|
+| 200 | GET, PUT, PATCH bem-sucedidos |
+| 201 | POST que criou um recurso |
+| 204 | DELETE bem-sucedido |
+| 400 | Validação falhou |
+| 401 | Não autenticado |
+| 403 | Não autorizado |
+| 404 | Recurso não encontrado |
+| 409 | Conflito (ex: email duplicado) |
+| 422 | Entidade não processável |
+| 500 | Erro interno |
+
+## Paginação
+
+\`\`\`json
+{
+  "data": [...],
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 143,
+    "totalPages": 8
+  }
+}
+\`\`\`
+
+## Erros
+
+\`\`\`json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "O campo email é obrigatório",
+    "field": "email"
+  }
+}
+\`\`\``,
+  },
+  {
+    id: "sub-eng-4",
+    sectionId: "1",
+    title: "backend-api — repositório principal",
+    type: "external_link",
+    group: "Repositórios",
+    displayOrder: 4,
+    status: "active",
+    url: "https://github.com/example/backend-api",
+  },
+  {
     id: "sub-3",
     sectionId: "1",
-    title: "Repositório de Design Patterns no GitHub",
+    title: "Design Patterns for Humans",
     type: "external_link",
-    displayOrder: 3,
+    group: "Repositórios",
+    displayOrder: 5,
     status: "active",
     url: "https://github.com/kamranahmedse/design-patterns-for-humans",
   },
-  // Produto (id: '2')
+  {
+    id: "sub-eng-5",
+    sectionId: "1",
+    title: "Conventional Commits",
+    type: "external_link",
+    group: "Links Úteis",
+    displayOrder: 6,
+    status: "active",
+    url: "https://conventionalcommits.org",
+  },
+  {
+    id: "sub-eng-6",
+    sectionId: "1",
+    title: "Architecture Decision Records (ADR)",
+    type: "external_link",
+    group: "Links Úteis",
+    displayOrder: 7,
+    status: "active",
+    url: "https://adr.github.io",
+  },
+
+  // ─── Produto (id: '2') ────────────────────────────────────────────────────
   {
     id: "sub-4",
     sectionId: "2",
     title: "Roadmap Q1 2025",
     type: "document",
+    group: "Documentação",
+    displayOrder: 1,
+    status: "active",
+    content: `# Roadmap Q1 2025
+
+## Objetivos do Trimestre
+
+Aumentar a retenção de usuários em **15%** e reduzir o churn mensal para abaixo de **3%**.
+
+## Iniciativas
+
+### 🚀 Features Prioritárias
+
+1. **Onboarding Redesign** — Novo fluxo de ativação com steps guiados
+2. **Notificações em Tempo Real** — WebSocket para updates instantâneos
+3. **Dashboard Analytics** — Painel de métricas para admins
+
+### 🔧 Dívida Técnica
+
+- Migração para Next.js App Router (em andamento)
+- Refatoração do sistema de autenticação
+
+## Métricas de Sucesso
+
+- DAU/MAU ratio ≥ 0.35
+- Time-to-value ≤ 3 minutos no onboarding
+- NPS ≥ 45`,
+  },
+  {
+    id: "sub-10",
+    sectionId: "2",
+    title: "Roadmap Q1 2025",
+    type: "document",
+    group: "Projeto",
     displayOrder: 1,
     status: "active",
     content: `# Roadmap Q1 2025
@@ -282,6 +407,7 @@ Aumentar a retenção de usuários em **15%** e reduzir o churn mensal para abai
     sectionId: "2",
     title: "PRD: Sistema de Notificações",
     type: "document",
+    group: "Documentação",
     displayOrder: 2,
     status: "active",
     content: `# PRD: Sistema de Notificações
@@ -312,12 +438,34 @@ Implementar notificações in-app com suporte a push notifications no mobile.
 - Push notifications mobile (próxima fase)
 - Notificações por SMS`,
   },
-  // Design (id: '3')
+  {
+    id: "sub-prod-3",
+    sectionId: "2",
+    title: "Linear — Roadmap & Issues",
+    type: "external_link",
+    group: "Links Úteis",
+    displayOrder: 3,
+    status: "active",
+    url: "https://linear.app",
+  },
+  {
+    id: "sub-prod-4",
+    sectionId: "2",
+    title: "Notion — Product Wiki",
+    type: "external_link",
+    group: "Links Úteis",
+    displayOrder: 4,
+    status: "active",
+    url: "https://notion.so",
+  },
+
+  // ─── Design (id: '3') ──────────────────────────────────────────────────────
   {
     id: "sub-6",
     sectionId: "3",
     title: "Design System — Team Hub v1.0",
     type: "document",
+    group: "Documentação",
     displayOrder: 1,
     status: "active",
     content: `# Design System — Team Hub v1.0
@@ -358,16 +506,29 @@ Usamos **Inter** para UI e **JetBrains Mono** para código.
     sectionId: "3",
     title: "Figma — Design System Oficial",
     type: "external_link",
+    group: "Design",
     displayOrder: 2,
     status: "active",
     url: "https://figma.com",
   },
-  // Operações (id: '4')
+  {
+    id: "sub-des-3",
+    sectionId: "3",
+    title: "Storybook — Componentes",
+    type: "external_link",
+    group: "Design",
+    displayOrder: 3,
+    status: "active",
+    url: "https://storybook.js.org",
+  },
+
+  // ─── Operações (id: '4') ───────────────────────────────────────────────────
   {
     id: "sub-8",
     sectionId: "4",
     title: "Runbook: Incidente de Produção",
     type: "document",
+    group: "Documentação",
     displayOrder: 1,
     status: "active",
     content: `# Runbook: Incidente de Produção
@@ -407,9 +568,20 @@ kubectl get pods -n production
     sectionId: "4",
     title: "Status Page — Uptime Robot",
     type: "external_link",
+    group: "Links Úteis",
     displayOrder: 2,
     status: "active",
     url: "https://uptimerobot.com",
+  },
+  {
+    id: "sub-ops-3",
+    sectionId: "4",
+    title: "Grafana — Dashboards de Monitoramento",
+    type: "external_link",
+    group: "Links Úteis",
+    displayOrder: 3,
+    status: "active",
+    url: "https://grafana.com",
   },
 ];
 

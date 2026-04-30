@@ -37,6 +37,8 @@ export interface SubItem {
   sectionId: string;
   title: string;
   type: SubItemType;
+  /** Semantic group name. undefined/null → displayed in "Geral" group */
+  group?: string;
   content?: string;
   url?: string;
   displayOrder: number;
