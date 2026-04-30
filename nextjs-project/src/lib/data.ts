@@ -3,7 +3,7 @@ import type { SearchResult, Section, SubItem } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
-const MOCK_SECTIONS: Section[] = [
+export const MOCK_SECTIONS: Section[] = [
   {
     id: "1",
     slug: "engineering",
@@ -14,6 +14,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 1,
     subItemCount: 12,
+    subItemsCount: { documents: 9, links: 3 },
   },
   {
     id: "2",
@@ -25,6 +26,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 2,
     subItemCount: 8,
+    subItemsCount: { documents: 6, links: 2 },
   },
   {
     id: "3",
@@ -36,6 +38,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 3,
     subItemCount: 6,
+    subItemsCount: { documents: 4, links: 2 },
   },
   {
     id: "4",
@@ -47,6 +50,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 4,
     subItemCount: 9,
+    subItemsCount: { documents: 6, links: 3 },
   },
   {
     id: "5",
@@ -58,6 +62,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 5,
     subItemCount: 5,
+    subItemsCount: { documents: 4, links: 1 },
   },
   {
     id: "6",
@@ -69,6 +74,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "active",
     displayOrder: 6,
     subItemCount: 7,
+    subItemsCount: { documents: 5, links: 2 },
   },
   {
     id: "7",
@@ -80,6 +86,7 @@ const MOCK_SECTIONS: Section[] = [
     status: "inactive",
     displayOrder: 7,
     subItemCount: 3,
+    subItemsCount: { documents: 2, links: 1 },
   },
 ];
 

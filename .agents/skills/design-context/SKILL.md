@@ -29,15 +29,21 @@ Ao ser invocada pelo `screen-builder`, identifique qual tela está sendo constru
 
 ## Arquivos por tela — carregue APENAS o da tela em construção
 
-| Tela | Rota | Arquivo da tela |
-|------|------|-----------------|
-| Hub Home | `/` | [hub-home.md](./references/screens/hub-home.md) |
-| Seção Interna | `/sections/[slug]` | [section-internal.md](./references/screens/section-internal.md) |
-| Busca | `/search` | [search.md](./references/screens/search.md) |
-| CMS Dashboard | `/cms` | [cms-dashboard.md](./references/screens/cms-dashboard.md) |
-| CMS Editor de Seção | `/cms/sections/new`, `/cms/sections/[id]` | [cms-section-editor.md](./references/screens/cms-section-editor.md) |
-| CMS Editor de Sub-item | `/cms/sub-items/new`, `/cms/sub-items/[id]` | [cms-subitem-editor.md](./references/screens/cms-subitem-editor.md) |
-| 404 | `not-found.tsx` | [not-found.md](./references/screens/not-found.md) |
+> ⚠️ **Telas com refactor em andamento:** use o arquivo `.refactor.md` — ele contém o design atual aprovado. O arquivo original `.md` é a versão anterior (preservada como histórico).
+
+| Tela | Rota | Arquivo da tela | Status |
+|------|------|-----------------|--------|
+| Hub Home | `/` | [hub-home.refactor.md](./references/screens/hub-home.refactor.md) | 🔄 refactor |
+| Seção Interna | `/sections/[slug]` | [section-internal.refactor.md](./references/screens/section-internal.refactor.md) | 🔄 refactor |
+| Busca | `/search` | [search.md](./references/screens/search.md) | ✅ done |
+| CMS Dashboard | `/cms` | [cms-dashboard.md](./references/screens/cms-dashboard.md) | ✅ done |
+| CMS Editor de Seção | `/cms/sections/new`, `/cms/sections/[id]` | [cms-section-editor.md](./references/screens/cms-section-editor.md) | ✅ done |
+| CMS Editor de Sub-item | `/cms/sub-items/new`, `/cms/sub-items/[id]` | [cms-subitem-editor.md](./references/screens/cms-subitem-editor.md) | ✅ done |
+| 404 | `not-found.tsx` | [not-found.md](./references/screens/not-found.md) | ✅ done |
+
+### Nota sobre o campo `group` em SubItem
+
+As telas Hub Home e Seção Interna dependem de um novo campo `group?: string` no modelo `SubItem`. O CMS Editor de Sub-item deve incluir um campo de texto para este valor. Consulte `section-internal.refactor.md` para detalhes do modelo de dados.
 
 ---
 

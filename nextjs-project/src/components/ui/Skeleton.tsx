@@ -1,13 +1,15 @@
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface SkeletonProps {
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export function Skeleton({ className }: SkeletonProps) {
+export function Skeleton({ className, style }: SkeletonProps) {
   return (
     <div
-      className={cn('skeleton rounded-sm', className)}
+      className={cn("skeleton rounded-sm", className)}
+      style={style}
       aria-hidden="true"
     />
   );

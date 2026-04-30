@@ -28,6 +28,8 @@ export interface Section {
   status: SectionStatus;
   displayOrder: number;
   subItemCount: number;
+  /** Split counts for docs and links — used by SectionCard v2 stats line */
+  subItemsCount?: { documents: number; links: number };
 }
 
 export interface SubItem {

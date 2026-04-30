@@ -1,5 +1,5 @@
-import { Skeleton } from '@/components/ui/Skeleton';
-import { SectionCardSkeleton } from '@/components/hub/SectionCardSkeleton';
+import { Skeleton } from "@/components/ui/Skeleton";
+import { SectionCardSkeleton } from "@/components/hub/SectionCardSkeleton";
 
 export default function HubHomeLoading() {
   return (
@@ -14,7 +14,7 @@ export default function HubHomeLoading() {
       <div
         className="grid gap-4"
         style={{
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
         }}
         aria-busy="true"
         aria-label="Carregando seções…"

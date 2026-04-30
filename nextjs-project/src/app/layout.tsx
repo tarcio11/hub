@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Providers } from "@/components/Providers";
+import { ToastContainer } from "@/components/ui/Toast";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -54,6 +55,8 @@ export default function RootLayout({
           >
             {children}
           </main>
+
+          <ToastContainer />
         </Providers>
       </body>
     </html>
