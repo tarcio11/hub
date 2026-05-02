@@ -1,90 +1,107 @@
-# Design Tokens — Team Hub
+# Design Tokens — Team Hub v4.0 (Noctis Linear Dark)
+
+> Paleta extraída diretamente do Linear via Playwright. 100% dark — sem área clara.
+
+---
 
 ## 4.1 Paleta de Cores
 
-### Sidebar (Surface escura)
+### Backgrounds & Surfaces
 
 ```css
---color-sidebar-bg: #1d1e2b; /* fundo da sidebar */
---color-sidebar-bg-hover: #262738; /* hover em nav items */
---color-sidebar-bg-active: #2e3047; /* item ativo selecionado */
---color-sidebar-border: rgba(255, 255, 255, 0.08);
---color-sidebar-text-primary: #f3f4f6;
---color-sidebar-text-secondary: #9ca3bd;
---color-sidebar-text-muted: #6b7280;
---color-sidebar-text-brand: #818cf8; /* links e acento na sidebar */
+--color-bg-canvas:    #08090A;  /* root — fundo da página */
+--color-bg-app:       #141516;  /* app shell, sidebar, navbar */
+--color-bg-surface:   #1C1C1F;  /* cards, table rows, painéis */
+--color-bg-elevated:  #23252A;  /* dropdowns, tooltips, popovers */
+--color-bg-overlay:   #2D2E31;  /* modals, dialogs */
+--color-bg-inset:     #18191A;  /* inset dentro de painéis */
+--color-bg-input:     #1C1C1F;  /* inputs de formulário */
+--color-bg-backdrop:  rgba(0,0,0,0.60);  /* backdrop de modal */
 ```
 
-> Tokens vivem exclusivamente no componente `<Sidebar>` como variáveis CSS locais. Use `color-scheme: dark` no elemento para inputs, scrollbars e selects nativos.
-
-### Base (Content Area)
+### Brand / Acento (Linear Purple)
 
 ```css
---color-bg-canvas: #f8f9fb; /* fundo da content area */
---color-bg-default: #ffffff; /* superfície padrão (cards, painéis) */
---color-bg-subtle: #f4f5f7; /* fundo levemente destacado */
---color-bg-muted: #ebeced; /* elementos desativados */
---color-bg-elevated: #ffffff; /* modais, dropdowns */
---color-bg-overlay: rgba(17, 24, 39, 0.5); /* backdrop de modais */
+--color-brand-50:   rgba(94,106,210,0.06);
+--color-brand-100:  rgba(94,106,210,0.12);
+--color-brand-200:  rgba(94,106,210,0.20);
+--color-brand-300:  #8B92E8;   /* texto brand claro */
+--color-brand-400:  #7880DE;
+--color-brand-500:  #5E6AD2;   /* ação primária */
+--color-brand-600:  #4F5ABF;   /* hover */
+--color-brand-700:  #3F49AF;   /* active / pressed */
+--color-brand-800:  #2F3899;
+--color-brand-900:  #1F2780;
 ```
 
-### Brand / Acento (Purple Linear)
+### Texto
 
 ```css
---color-brand-50: #f5f3ff;
---color-brand-100: #ede9fe;
---color-brand-200: #ddd6fe;
---color-brand-300: #c4b5fd;
---color-brand-400: #a78bfa;
---color-brand-500: #5e6ad2; /* ação primária */
---color-brand-600: #4f5abf; /* hover */
---color-brand-700: #3f49af; /* active / pressed */
---color-brand-800: #3730a3;
---color-brand-900: #312e81;
-```
-
-### Texto (sobre fundos claros)
-
-```css
---color-text-primary: #111827;
---color-text-secondary: #6b7280;
---color-text-tertiary: #9ca3af;
---color-text-disabled: #d1d5db;
---color-text-inverse: #f9fafb; /* texto sobre fundos escuros */
---color-text-brand: #5e6ad2;
+--color-text-primary:    #F7F8F8;  /* headings, body, labels */
+--color-text-secondary:  #8A8F98;  /* metadados, captions */
+--color-text-tertiary:   #62666D;  /* hints, placeholders */
+--color-text-disabled:   #3A3D44;  /* desativado */
+--color-text-inverse:    #08090A;  /* texto escuro sobre brand/claro */
+--color-text-brand:      #5E6AD2;  /* links, ênfase brand */
+--color-text-on-brand:   #FFFFFF;  /* texto sobre bg brand sólido */
 ```
 
 ### Bordas
 
 ```css
---color-border-default: #e5e7eb;
---color-border-strong: #d1d5db;
---color-border-focus: #5e6ad2;
---color-border-muted: #f3f4f6;
+--color-border-muted:    rgba(255,255,255,0.04);  /* separadores sutilíssimos */
+--color-border-default:  rgba(255,255,255,0.08);  /* bordas padrão */
+--color-border-strong:   rgba(255,255,255,0.12);  /* bordas com ênfase */
+--color-border-stronger: rgba(255,255,255,0.20);  /* bordas interativas */
+--color-border-focus:    #5E6AD2;                  /* ring de foco */
+```
+
+### Sidebar
+
+```css
+--color-sidebar-bg:           #141516;
+--color-sidebar-item-hover:   rgba(255,255,255,0.04);
+--color-sidebar-item-active:  rgba(255,255,255,0.08);
+--color-sidebar-text:         #8A8F98;
+--color-sidebar-text-active:  #F7F8F8;
+--color-sidebar-text-muted:   #62666D;
+--color-sidebar-border:       rgba(255,255,255,0.06);
+--color-sidebar-brand:        #5E6AD2;
 ```
 
 ### Semânticas
 
 ```css
-/* Sucesso */
---color-success-bg: #ecfdf5;
---color-success-text: #065f46;
---color-success-border: #a7f3d0;
+/* Sucesso — verde */
+--color-success-bg:     rgba(74,181,93,0.10);
+--color-success-text:   #4AB55D;
+--color-success-border: rgba(74,181,93,0.20);
 
-/* Aviso */
---color-warning-bg: #fffbeb;
---color-warning-text: #92400e;
---color-warning-border: #fde68a;
+/* Aviso — âmbar */
+--color-warning-bg:     rgba(245,166,35,0.10);
+--color-warning-text:   #F5A623;
+--color-warning-border: rgba(245,166,35,0.20);
 
-/* Erro */
---color-error-bg: #fef2f2;
---color-error-text: #991b1b;
---color-error-border: #fecaca;
+/* Erro — vermelho */
+--color-error-bg:       rgba(229,72,77,0.10);
+--color-error-text:     #E5484D;
+--color-error-border:   rgba(229,72,77,0.20);
 
-/* Info */
---color-info-bg: #eff6ff;
---color-info-text: #1e40af;
---color-info-border: #bfdbfe;
+/* Info — brand */
+--color-info-bg:        rgba(94,106,210,0.10);
+--color-info-text:      #8B92E8;
+--color-info-border:    rgba(94,106,210,0.20);
+```
+
+### Decoration / Status Colors
+
+```css
+--color-teal:    #26B5A4;   /* status on-track */
+--color-red:     #E5484D;   /* status at-risk */
+--color-amber:   #F5A623;   /* status off-track */
+--color-green:   #4AB55D;   /* status done */
+--color-blue:    #3B82F6;   /* status planning */
+--color-purple:  #8B5CF6;   /* status in-review */
 ```
 
 ---
@@ -92,129 +109,138 @@
 ## 4.2 Tipografia
 
 ```css
---font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
---font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+--font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+--font-mono: var(--font-jetbrains), "JetBrains Mono", "Fira Code", monospace;
 ```
 
-### Escala tipográfica
+### Escala
 
-| Nome | rem       | px   | Line-height | Uso principal                      |
-| ---- | --------- | ---- | ----------- | ---------------------------------- |
-| xs   | 0.75rem   | 12px | 1rem        | Labels menores, captions, counters |
-| sm   | 0.8125rem | 13px | 1.25rem     | Metadados, nav items, helper text  |
-| base | 0.875rem  | 14px | 1.5rem      | Corpo de texto, labels, parágrafos |
-| lg   | 1rem      | 16px | 1.75rem     | Subtítulos, card titles            |
-| xl   | 1.25rem   | 20px | 1.75rem     | Títulos de seção                   |
-| 2xl  | 1.5rem    | 24px | 2rem        | Page titles                        |
-| 3xl  | 1.875rem  | 30px | 2.25rem     | Display headings                   |
-| 4xl  | 2.25rem   | 36px | 2.5rem      | Hero titles (404)                  |
+| Token       | Size       | Line-height | Uso típico                        |
+|-------------|------------|-------------|-----------------------------------|
+| `text-xs`   | 0.75rem    | 1rem        | eyebrows, timestamps, badges      |
+| `text-sm`   | 0.8125rem  | 1.125rem    | labels, metadata, sidebar items   |
+| `text-base` | 0.875rem   | 1.375rem    | corpo de texto principal          |
+| `text-lg`   | 1rem       | 1.5rem      | títulos de seção                  |
+| `text-xl`   | 1.125rem   | 1.625rem    | subtítulos de página              |
+| `text-2xl`  | 1.375rem   | 1.875rem    | título de tela                    |
+| `text-3xl`  | 1.75rem    | 2.25rem     | hero / nome do projeto            |
+
+> **Tamanho base do Linear é compacto** — `text-sm` (0.8125rem / 13px) é o tamanho padrão da UI, não `text-base`.
 
 ### Pesos
 
-| Nome     | Valor | Uso                                   |
-| -------- | ----- | ------------------------------------- |
-| regular  | 400   | Corpo de texto, descrições, valores   |
-| medium   | 500   | Labels, botões, nav items, subtítulos |
-| semibold | 600   | Títulos de cards, subtítulos de seção |
-| bold     | 700   | Títulos de página, ênfase, 404 code   |
+```
+font-normal   : 400
+font-medium   : 500
+font-semibold : 600
+font-bold     : 700
+```
 
 ### Letter-spacing
 
-| Nome   | Valor    | Uso                           |
-| ------ | -------- | ----------------------------- |
-| tight  | -0.025em | Títulos grandes (2xl+)        |
-| normal | 0em      | Corpo de texto padrão         |
-| wide   | 0.025em  | Labels capslock, tags, badges |
+```
+tracking-tight  : -0.016em  (títulos grandes)
+tracking-normal : 0          (corpo)
+tracking-wide   : 0.04em     (eyebrows uppercase)
+```
 
 ---
 
 ## 4.3 Espaçamento
 
-| Token | px    | rem      |
-| ----- | ----- | -------- |
-| px    | 1px   | —        |
-| 0.5   | 2px   | 0.125rem |
-| 1     | 4px   | 0.25rem  |
-| 1.5   | 6px   | 0.375rem |
-| 2     | 8px   | 0.5rem   |
-| 2.5   | 10px  | 0.625rem |
-| 3     | 12px  | 0.75rem  |
-| 4     | 16px  | 1rem     |
-| 5     | 20px  | 1.25rem  |
-| 6     | 24px  | 1.5rem   |
-| 7     | 28px  | 1.75rem  |
-| 8     | 32px  | 2rem     |
-| 10    | 40px  | 2.5rem   |
-| 12    | 48px  | 3rem     |
-| 14    | 56px  | 3.5rem   |
-| 16    | 64px  | 4rem     |
-| 20    | 80px  | 5rem     |
-| 24    | 96px  | 6rem     |
-| 32    | 128px | 8rem     |
+Escala de 4px base (idêntica ao Tailwind padrão). Tokens relevantes:
 
----
-
-## 4.4 Raio de Borda
-
-| Token | Valor  | Uso                           |
-| ----- | ------ | ----------------------------- |
-| none  | 0      | Sem arredondamento            |
-| xs    | 2px    | Badges inline, tags compactas |
-| sm    | 4px    | Inputs, selects, textarea     |
-| md    | 6px    | Botões, dropdowns, tooltips   |
-| lg    | 8px    | Cards, painéis, accordions    |
-| xl    | 12px   | Modais, popovers              |
-| 2xl   | 16px   | Cards hero, banners           |
-| full  | 9999px | Pills, avatars, chips, dots   |
-
----
-
-## 4.5 Sombras e Elevação
-
-```css
---shadow-none: none;
---shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
---shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
---shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
---shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
---shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 8px 10px rgba(0, 0, 0, 0.04);
---shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.12);
---shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+```
+space-0.5  : 2px
+space-1    : 4px
+space-1.5  : 6px
+space-2    : 8px
+space-2.5  : 10px
+space-3    : 12px
+space-4    : 16px
+space-5    : 20px
+space-6    : 24px
+space-8    : 32px
+space-10   : 40px
+space-12   : 48px
+space-16   : 64px
 ```
 
-| Nível | Token | Uso                              |
-| ----- | ----- | -------------------------------- |
-| 2     | sm    | Cards em repouso                 |
-| 3     | md    | Cards em hover, toolbars         |
-| 4     | lg    | Dropdowns, popovers              |
-| 5     | xl    | Modais, dialogs                  |
-| —     | inner | Inputs com foco, campos recuados |
+**Padrão de padding por contexto:**
+- Sidebar item: `6px 8px` (py-1.5 px-2)
+- Page header: `32px 32px 16px` (px-8 pt-8 pb-4)
+- Table row: `0 16px` (px-4) com `height: 36px`
+- Card: `16px` (p-4)
+- Modal: `24px` (p-6)
+- Dropdown item: `6px 8px` (py-1.5 px-2)
 
 ---
 
-## 4.6 Animação e Transição
+## 4.4 Border Radius
 
 ```css
-/* Durações */
---duration-instant: 50ms;
---duration-fast: 100ms;
---duration-normal: 200ms;
---duration-slow: 300ms;
---duration-slower: 500ms;
+--radius-none : 0
+--radius-xs   : 3px   /* badges, tags compactos */
+--radius-sm   : 4px   /* botões, inputs, table cells */
+--radius-md   : 6px   /* cards, dropdowns */
+--radius-lg   : 8px   /* modais, painéis */
+--radius-xl   : 12px  /* toasts, cards grandes */
+--radius-full : 9999px /* pills, avatares */
+```
+
+---
+
+## 4.5 Sombra / Elevação
+
+```css
+--shadow-xs  : 0 1px 2px rgba(0,0,0,0.40);
+--shadow-sm  : 0 2px 4px rgba(0,0,0,0.50);
+--shadow-md  : 0 4px 8px rgba(0,0,0,0.60), 0 1px 2px rgba(0,0,0,0.40);
+--shadow-lg  : 0 8px 24px rgba(0,0,0,0.70), 0 2px 4px rgba(0,0,0,0.40);
+--shadow-xl  : 0 16px 48px rgba(0,0,0,0.80), 0 4px 8px rgba(0,0,0,0.40);
+--shadow-none: none
+```
+
+> Em dark mode as sombras são mais escuras e intensas — use opacidade alta.
+
+---
+
+## 4.6 Animação / Motion
+
+```css
+/* Durations */
+--duration-instant  : 50ms
+--duration-fast     : 100ms
+--duration-normal   : 150ms
+--duration-slow     : 250ms
+--duration-slower   : 400ms
 
 /* Easings */
---ease-linear: cubic-bezier(0, 0, 1, 1);
---ease-in: cubic-bezier(0.4, 0, 1, 1);
---ease-out: cubic-bezier(0, 0, 0.2, 1);
---ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
---ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
---ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+--ease-linear       : linear
+--ease-in           : cubic-bezier(0.4, 0, 1, 1)
+--ease-out          : cubic-bezier(0, 0, 0.2, 1)
+--ease-in-out       : cubic-bezier(0.4, 0, 0.2, 1)
+--ease-spring       : cubic-bezier(0.34, 1.56, 0.64, 1)
 ```
 
-| Easing      | Uso                                                     |
-| ----------- | ------------------------------------------------------- |
-| ease-out    | Entradas (página, modal, dropdown, accordion open)      |
-| ease-in     | Saídas (dismiss, fechar, accordion close)               |
-| ease-in-out | Transições de estado (hover, toggle on/off)             |
-| ease-spring | Micro-feedback (button press, accordion open overshoot) |
-| ease-bounce | Confirmações visuais (checkmark animado, toast enter)   |
+**Padrões de motion do Linear:**
+- Hover de item: background em `100ms ease-out`
+- Dropdown open: `opacity 0→1 + translateY -4px→0` em `150ms ease-out`
+- Modal open: `opacity 0→1 + scale 0.97→1` em `200ms ease-out`
+- Tab switch: conteúdo `opacity 0→1` em `100ms ease-out`
+- Sidebar collapse: `width 250ms ease-in-out`
+
+---
+
+## 4.7 Breakpoints
+
+```
+sm  : 640px
+md  : 768px
+lg  : 1024px
+xl  : 1280px
+2xl : 1536px
+```
+
+**Layout fixo:** sidebar 240px + content fluida. Sem responsividade mobile neste escopo.
+

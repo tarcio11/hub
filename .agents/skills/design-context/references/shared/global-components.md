@@ -1,526 +1,466 @@
-# Componentes Globais — Team Hub
+# Global Components — Team Hub v4.0 (100% Dark)
+
+> Todos os componentes usam os tokens de `tokens.md`. Tema escuro único — sem variante light.
+
+---
+
+## AppShell
+
+**Propósito:** layout raiz da aplicação — sidebar fixa + content area fluida.
+
+```
+┌──────────────────────────────────────────────────────┐
+│  Sidebar 240px fixed  │  Content area fluid          │
+│  bg: --color-bg-app   │  bg: --color-bg-canvas       │
+│                       │  overflow-y: auto             │
+└──────────────────────────────────────────────────────┘
+```
+
+| Atributo           | Valor                          |
+|--------------------|--------------------------------|
+| Display            | flex, h-screen, overflow-hidden |
+| Sidebar width      | 240px, shrink-0                |
+| Sidebar bg         | `--color-bg-app` (#141516)     |
+| Sidebar border-right | 1px solid `--color-sidebar-border` |
+| Content bg         | `--color-bg-canvas` (#08090A)  |
+| Content overflow   | auto                           |
+
+---
 
 ## Sidebar
 
-**Propósito:** Navegação principal da aplicação. Chrome persistente de tema escuro.
-**Presente em:** Todas as telas exceto 404.
+**Propósito:** navegação global fixa à esquerda. Espelho direto do Linear sidebar.
 
 ### Anatomia
 
-- Container (240px fixo, dark, full height)
-- Logo / Header (topo, 56px)
-- SearchBar (abaixo do logo)
-- NavSection principal (lista de NavLinks com acordeão de sub-itens, scroll interno)
-- NavSection inferior (links utilitários, link CMS)
+```
+┌─ Sidebar (240px) ──────────────────┐
+│  [Logo/Workspace header]           │
+│  [Search + Compose icons]          │
+│  ─────────────────────────────     │
+│  [Nav Group: Workspace]            │
+│    • Projetos                      │
+│  ─────────────────────────────     │
+│  [Nav Group: Admin] (se admin)     │
+│    • CMS                           │
+│  ─────────────────────────────     │
+│  [Bottom: versão / help]           │
+└────────────────────────────────────┘
+```
 
-### Especificação Visual
+### Workspace Header
 
-| Atributo     | Valor / Token                              |
-| ------------ | ------------------------------------------ |
-| Width        | 240px fixo                                 |
-| Height       | 100vh                                      |
-| Background   | `--color-sidebar-bg` (`#1D1E2B`)           |
-| Border right | `1px solid color-sidebar-border`           |
-| Padding H    | `spacing-3` (12px)                         |
-| Logo height  | 56px, `padding spacing-3`                  |
-| Logo font    | `text-lg` (16px), `weight-bold`            |
-| Logo color   | `color-sidebar-text-primary`               |
-| Overflow     | scroll apenas no NavSection principal      |
-| Scrollbar    | width 4px, thumb `color-sidebar-bg-active` |
+| Atributo        | Valor                                              |
+|-----------------|----------------------------------------------------|
+| Height          | 48px                                               |
+| Padding         | `8px 12px`                                         |
+| Display         | flex, items-center, gap-2                          |
+| Logo/icon       | 24×24px, `--color-text-primary`                    |
+| Workspace name  | `text-sm font-semibold`, `--color-text-primary`    |
+| Chevron         | 16×16px, `--color-text-tertiary`                   |
+| Hover           | background `--color-sidebar-item-hover`, radius-md |
 
-### Implementação
+### Nav Item
 
-```tsx
-<aside
-  className="sidebar-dark w-60 shrink-0 h-screen flex flex-col"
-  style={{ colorScheme: "dark" }}
->
-  {/* Filhos usam as variáveis --color-sidebar-* */}
-</aside>
+| Estado   | Background                        | Text                         | Icon               |
+|----------|-----------------------------------|------------------------------|--------------------|
+| Default  | transparent                       | `--color-sidebar-text`       | `--color-sidebar-text` |
+| Hover    | `--color-sidebar-item-hover`      | `--color-text-primary`       | `--color-text-primary` |
+| Active   | `--color-sidebar-item-active`     | `--color-sidebar-text-active`| `--color-sidebar-text-active` |
+
+```
+height: 30px
+padding: 6px 8px (py-1.5 px-2)
+border-radius: --radius-sm (4px)
+font-size: text-sm (0.8125rem)
+font-weight: font-medium
+display: flex, items-center, gap-2
+icon: 16×16px
+transition: background 100ms ease-out, color 100ms ease-out
+```
+
+### Nav Section Label
+
+```
+font-size: text-xs (0.75rem)
+font-weight: font-medium
+color: --color-sidebar-text-muted (#62666D)
+letter-spacing: tracking-wide
+text-transform: uppercase
+padding: 16px 8px 4px
+```
+
+### Micro-interação
+- Hover: background fadeIn `100ms ease-out`
+- Active selection: background imediato (sem transição)
+- Icon: herda cor do texto, mesma transição
+
+---
+
+## PageHeader
+
+**Propósito:** cabeçalho de uma tela — título + ações globais da página.
+
+### Variante: Simples (Projects Index)
+
+```
+padding: 24px 32px 20px
+h1: text-2xl font-semibold --color-text-primary
+subtitle: text-sm --color-text-secondary, margin-top 2px
+actions: flex gap-2, float right
+```
+
+### Variante: Project Header (Workspace)
+
+```
+padding: 28px 32px 0
+icon: 32×32px bg --color-bg-elevated rounded-md p-1.5
+name: text-2xl font-semibold --color-text-primary, margin-top 12px
+description: text-sm --color-text-secondary, margin-top 4px, line-clamp-2
+breadcrumb: text-xs --color-text-tertiary, flex items-center gap-1
 ```
 
 ---
 
-## SearchBar
+## TabBar (Dinâmica)
 
-**Propósito:** Campo de busca global integrado na sidebar com dropdown de resultados inline.
-**Localização:** Sidebar, abaixo do logo.
+**Propósito:** navegação por tabs no topo de um workspace. As tabs são configuráveis por tipo de entidade — não hardcoded.
 
 ### Anatomia
 
-- Container input (dark style)
-- Ícone Search leading (16px)
-- Input text
-- Badge de atalho de teclado "⌘K" (trailing, apenas quando vazio)
-- Dropdown de resultados (portal, ao digitar)
+```
+┌─ TabBar ────────────────────────────────────────────────┐
+│  [Tab 1]  [Tab 2 ●]  [Tab 3]  [Tab 4]                   │
+│  ─────────────────────────────────────────── (divider)   │
+└─────────────────────────────────────────────────────────┘
+```
 
-### Especificação Visual
+```
+height: 40px
+padding: 0 32px
+border-bottom: 1px solid --color-border-default
+background: --color-bg-canvas
+display: flex, align-items: flex-end
+gap: 0 (tabs têm próprio padding)
+sticky: top-0 z-10
+backdrop-filter: blur(8px) quando sticky
+```
 
-| Atributo        | Valor / Token                                                      |
-| --------------- | ------------------------------------------------------------------ |
-| Height          | 32px                                                               |
-| Background      | `rgba(255,255,255,0.06)`                                           |
-| Border          | `1px solid color-sidebar-border`                                   |
-| Border radius   | `radius-md` (6px)                                                  |
-| Padding H       | `spacing-3` (12px)                                                 |
-| Ícone color     | `color-sidebar-text-muted`                                         |
-| Texto color     | `color-sidebar-text-primary`                                       |
-| Placeholder     | `color-sidebar-text-muted`, "Buscar..."                            |
-| Focus border    | `rgba(255,255,255,0.20)`                                           |
-| Focus bg        | `rgba(255,255,255,0.10)`                                           |
-| Kbd badge       | `text-xs`, bg `rgba(255,255,255,0.08)`, `radius-xs`, `px-1 py-0.5` |
-| Dropdown bg     | `color-bg-elevated`                                                |
-| Dropdown shadow | `shadow-xl`                                                        |
-| Dropdown radius | `radius-lg` (8px)                                                  |
-| Dropdown width  | 360px                                                              |
-| Dropdown z      | 60                                                                 |
+### Tab Item
 
-### Micro-interação
+| Estado    | Color                         | Border-bottom               | Background       |
+|-----------|-------------------------------|-----------------------------|------------------|
+| Default   | `--color-text-tertiary`       | none                        | transparent      |
+| Hover     | `--color-text-secondary`      | 2px solid rgba(255,255,255,0.12) | transparent |
+| Active    | `--color-text-primary`        | 2px solid `--color-brand-500` | transparent   |
 
-- **Focus:** border e bg iluminam, kbd badge desaparece com `opacity 1→0`
-- **Dropdown enter:** `opacity 0→1, translateY(-4px)→0` — `duration-normal` — `ease-out`
+```
+height: 40px
+padding: 0 12px
+font-size: text-sm (0.8125rem)
+font-weight: font-medium (active: font-semibold)
+cursor: pointer
+transition: color 100ms ease-out, border-bottom 100ms ease-out
+white-space: nowrap
+```
+
+**Nota arquitetural — tabs dinâmicas:**
+As tabs são renderizadas a partir de uma config de entidade (`EntityConfig.tabs[]`). Cada tab tem:
+- `id: string` — chave da URL (`?tab=overview`)
+- `label: string` — texto exibido
+- `icon?: ReactNode` — opcional
+A tab ativa é determinada pelo query param `?tab=`. Default: primeira tab da config.
 
 ---
 
-## NavLink
+## ProjectListTable
 
-**Propósito:** Item de navegação na sidebar. Indica seção ativa.
-**Localização:** Sidebar — lista de seções e links de suporte.
+**Propósito:** tabela linear de projetos. Idêntico ao `/projects/all` do Linear.
 
 ### Anatomia
 
-- Container (link clicável, full-width)
-- Color dot (6px, cor hex da Section)
-- Label (nome da seção)
-- Chevron (sub-itens — rotaciona ao expandir)
-- Badge de contagem (opcional)
+```
+┌─ TableHeader ──────────────────────────────────────────────────────────┐
+│  ☐  Nome                         Status    Recursos  Links   Acesso    │
+├────────────────────────────────────────────────────────────────────────┤
+│  ☐  [ProjectRow]                                                        │
+│  ☐  [ProjectRow]                                                        │
+└────────────────────────────────────────────────────────────────────────┘
+```
 
-### Especificação Visual
+### TableHeader
 
-| Atributo      | Valor / Token                          |
-| ------------- | -------------------------------------- |
-| Height        | 32px                                   |
-| Border radius | `radius-md` (6px)                      |
-| Padding H     | `spacing-3` (12px)                     |
-| Dot size      | 6px × 6px, `radius-full`               |
-| Dot margin-r  | `spacing-2` (8px)                      |
-| Label font    | `text-sm` (13px), `weight-medium`      |
-| Label color   | `color-sidebar-text-secondary`         |
-| Chevron       | 14px, `color-sidebar-text-muted`       |
-| Badge         | `text-xs`, bg `rgba(255,255,255,0.08)` |
+```
+height: 36px
+padding: 0 16px
+border-bottom: 1px solid --color-border-default
+background: transparent
+font-size: text-xs
+font-weight: font-medium
+color: --color-text-tertiary
+display: grid (ver grid abaixo)
+```
 
-### Estados
+Grid de colunas:
+```
+"nome status recursos links acesso"
+minmax(320px,1fr)  120px  96px  80px  96px
+```
 
-| Estado  | Background                | Label color                    |
-| ------- | ------------------------- | ------------------------------ |
-| Default | transparent               | `color-sidebar-text-secondary` |
-| Hover   | `color-sidebar-bg-hover`  | `color-sidebar-text-primary`   |
-| Active  | `color-sidebar-bg-active` | `color-sidebar-text-primary`   |
-| Focus   | `color-sidebar-bg-hover`  | `color-sidebar-text-primary`   |
+### ProjectListRow
 
-### Micro-interação
+| Estado    | Background                    | Text                       |
+|-----------|-------------------------------|----------------------------|
+| Default   | transparent                   | `--color-text-primary`     |
+| Hover     | `--color-bg-surface` (#1C1C1F)| `--color-text-primary`     |
+| Selected  | `--color-bg-elevated`         | `--color-text-primary`     |
 
-- **Hover bg:** — `duration-fast` (100ms) — `ease-in-out`
-- **Chevron expand:** `rotate 0→90deg` — `duration-normal` — `ease-spring`
-- **Sub-itens accordion:** CSS Grid rows trick `grid-rows: 0fr → 1fr` — `duration-normal` — `ease-out`
+```
+height: 36px
+padding: 0 16px
+border-bottom: 1px solid --color-border-muted
+cursor: pointer
+display: grid (mesmas colunas do header)
+align-items: center
+transition: background 100ms ease-out
+border-radius: 0  (linear não arredonda rows)
+```
+
+**Célula Nome:**
+```
+display: flex, items-center, gap-2
+icon: 16×16px --color-text-tertiary
+name: text-sm font-medium --color-text-primary
+description: text-xs --color-text-tertiary, truncate, max-w-xs
+```
+
+**Célula Status:**
+Ver componente `StatusBadge`.
+
+---
+
+## StatusBadge
+
+**Propósito:** pill colorido indicando estado de saúde de um projeto.
+
+```
+display: inline-flex
+align-items: center
+gap: 4px
+padding: 2px 6px
+border-radius: --radius-full
+font-size: text-xs
+font-weight: font-medium
+border: 1px solid (cor semântica border)
+```
+
+| Variant     | Bg                              | Text                        | Dot color           |
+|-------------|----------------------------------|-----------------------------|--------------------|
+| `on-track`  | `--color-success-bg`            | `--color-success-text`      | `#4AB55D`          |
+| `at-risk`   | `--color-warning-bg`            | `--color-warning-text`      | `#F5A623`          |
+| `off-track` | `--color-error-bg`              | `--color-error-text`        | `#E5484D`          |
+| `done`      | `rgba(74,181,93,0.08)`         | `#4AB55D`                   | `#4AB55D`          |
+| `paused`    | `rgba(255,255,255,0.06)`       | `--color-text-secondary`    | `#62666D`          |
+| `backlog`   | `rgba(255,255,255,0.04)`       | `--color-text-tertiary`     | `#3A3D44`          |
+
+Dot: `6×6px`, `border-radius: full`, background = dot color.
 
 ---
 
 ## Button
 
-**Propósito:** Ação primária e secundária do sistema.
-**Localização:** Formulários, toolbars, empty states, confirmações de modal, ações do CMS.
+**Anatomia:** icon-left? + label + icon-right? (todos opcionais)
 
-### Especificação Visual
+### Especificação base
 
-| Atributo      | Valor / Token                                  |
-| ------------- | ---------------------------------------------- |
-| Height        | 28px (sm) / 32px (default) / 40px (lg)         |
-| Padding H     | `spacing-3` (12px)                             |
-| Padding V     | `spacing-2` (8px)                              |
-| Border radius | `radius-md` (6px)                              |
-| Fonte         | `font-sans`, `text-sm` (13px), `weight-medium` |
-| Gap ícone     | `spacing-1.5` (6px)                            |
-| Ícone size    | 16px                                           |
-
-### Estados (Primary)
-
-| Estado   | Background        | Border      | Texto                 | Sombra      | Transform   |
-| -------- | ----------------- | ----------- | --------------------- | ----------- | ----------- |
-| Default  | `color-brand-500` | transparent | `color-text-inverse`  | `shadow-sm` | none        |
-| Hover    | `color-brand-600` | transparent | `color-text-inverse`  | `shadow-md` | none        |
-| Focus    | `color-brand-500` | focus ring  | `color-text-inverse`  | ring 2px    | none        |
-| Active   | `color-brand-700` | transparent | `color-text-inverse`  | none        | scale(0.98) |
-| Disabled | `color-bg-muted`  | transparent | `color-text-disabled` | none        | none        |
-| Loading  | `color-brand-500` | transparent | transparent           | `shadow-sm` | none        |
+```
+height: 30px (sm), 34px (md — padrão), 38px (lg)
+padding: 0 10px (sm), 0 12px (md), 0 14px (lg)
+border-radius: --radius-sm (4px)
+font-size: text-sm
+font-weight: font-medium
+display: inline-flex, items-center, gap-1.5
+transition: background 100ms, color 100ms, box-shadow 100ms
+```
 
 ### Variantes
 
-- **Secondary:** bg `color-bg-default` | border `1px solid color-border-default` | texto `color-text-primary` | hover bg `color-bg-subtle`
-- **Ghost:** bg transparent | border transparent | texto `color-text-secondary` | hover bg `color-bg-subtle`
-- **Danger:** bg `#DC2626` | hover `#B91C1C` | active `#991B1B` | texto `color-text-inverse`
-- **Icon-only:** Width = Height | Padding `spacing-2` | Sem label | Tooltip obrigatório
+| Variant     | Default bg                   | Default border            | Default text            | Hover bg                     |
+|-------------|------------------------------|---------------------------|-------------------------|------------------------------|
+| `primary`   | `--color-brand-500`          | none                      | `#FFFFFF`               | `--color-brand-600`          |
+| `secondary` | `--color-bg-surface`         | `--color-border-default`  | `--color-text-primary`  | `--color-bg-elevated`        |
+| `ghost`     | transparent                  | none                      | `--color-text-secondary`| `--color-bg-surface`         |
+| `danger`    | `--color-error-bg`           | `--color-error-border`    | `--color-error-text`    | `rgba(229,72,77,0.16)`      |
+| `icon-only` | transparent                  | none                      | `--color-text-secondary`| `--color-bg-surface`         |
 
-### Micro-interação
-
-- `background-color, border-color, color, box-shadow` — `duration-fast` (100ms) — `ease-in-out`
-- **Click/Press:** `scale(0.98)`, shadow remove — `duration-instant` (50ms) — `ease-in`
-
----
-
-## Input
-
-**Propósito:** Campo de texto de linha única para formulários e search.
-
-### Especificação Visual
-
-| Atributo      | Valor / Token                                                           |
-| ------------- | ----------------------------------------------------------------------- |
-| Height        | 36px                                                                    |
-| Padding H     | `spacing-3` (12px)                                                      |
-| Padding V     | `spacing-2` (8px)                                                       |
-| Border        | `1px solid color-border-default`                                        |
-| Border radius | `radius-sm` (4px)                                                       |
-| Background    | `color-bg-default`                                                      |
-| Fonte texto   | `font-sans`, `text-base` (14px), `weight-regular`                       |
-| Label         | `text-sm` (13px), `weight-medium`, `color-text-primary`, `mb spacing-1` |
-| Helper text   | `text-xs` (12px), `color-text-secondary`, `mt spacing-1`                |
-
-### Estados
-
-| Estado   | Background         | Border                 | Sombra         |
-| -------- | ------------------ | ---------------------- | -------------- |
-| Default  | `color-bg-default` | `color-border-default` | none           |
-| Hover    | `color-bg-default` | `color-border-strong`  | none           |
-| Focus    | `color-bg-default` | `color-border-focus`   | `shadow-inner` |
-| Disabled | `color-bg-muted`   | `color-border-muted`   | none           |
-| Error    | `color-error-bg`   | `color-error-border`   | none           |
+Estados comuns (active: scale 0.98, disabled: opacity-40, focus: `--color-border-focus` ring 2px offset 1px):
 
 ---
 
-## Textarea
+## Input / Textarea / Select
 
-**Propósito:** Campo de texto multilinha para conteúdo longo.
-
-### Especificação Visual
-
-| Atributo          | Valor / Token                                        |
-| ----------------- | ---------------------------------------------------- |
-| Height mínima     | 96px (4 linhas)                                      |
-| Padding           | `spacing-3` (12px) em todos os lados                 |
-| Border            | `1px solid color-border-default`                     |
-| Border radius     | `radius-sm` (4px)                                    |
-| Fonte             | `font-sans`, `text-base` (14px), `weight-regular`    |
-| Resize            | vertical only (`resize: vertical`)                   |
-| Character counter | `text-xs`, `color-text-tertiary`, alinhado à direita |
-
-Counter: `color-warning-text` ao atingir 80% do limite; `color-error-text` ao atingir 100%.
-
----
-
-## Select (Radix UI)
-
-**Propósito:** Seleção de uma opção de lista fechada.
-
-### Especificação Visual
-
-| Atributo         | Valor / Token                            |
-| ---------------- | ---------------------------------------- |
-| Trigger height   | 36px                                     |
-| Trigger padding  | `spacing-3` H / `spacing-2` V            |
-| Border           | `1px solid color-border-default`         |
-| Border radius    | `radius-sm` (4px)                        |
-| Content bg       | `color-bg-elevated`                      |
-| Content shadow   | `shadow-lg`                              |
-| Content radius   | `radius-lg` (8px)                        |
-| Item height      | 32px                                     |
-| Item hover bg    | `color-bg-subtle`                        |
-| Item selecionado | `color-brand-50` bg + `color-text-brand` |
-| Z-index content  | 50                                       |
-
-### Micro-interação
-
-- **Content enter:** `opacity 0→1, translateY(-4px)→0` — `duration-normal` (200ms) — `ease-out`
-- **Chevron:** `rotate 0→-180deg` — `duration-normal` — `ease-in-out`
-
----
-
-## Skeleton
-
-**Propósito:** Placeholder de carregamento.
-
-```css
-@keyframes shimmer {
-  from {
-    background-position: -200% 0;
-  }
-  to {
-    background-position: 200% 0;
-  }
-}
-
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--color-bg-muted) 25%,
-    var(--color-bg-subtle) 50%,
-    var(--color-bg-muted) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-}
+```
+height: 34px (input), auto (textarea min-h 80px)
+padding: 7px 10px
+background: --color-bg-input (#1C1C1F)
+border: 1px solid --color-border-default
+border-radius: --radius-sm
+font-size: text-sm
+color: --color-text-primary
+placeholder-color: --color-text-tertiary
+transition: border 100ms ease-out, box-shadow 100ms ease-out
 ```
 
+| Estado    | Border                      | Box-shadow                          |
+|-----------|-----------------------------|-------------------------------------|
+| Default   | `--color-border-default`    | none                                |
+| Hover     | `--color-border-strong`     | none                                |
+| Focus     | `--color-border-focus`      | 0 0 0 2px rgba(94,106,210,0.20)     |
+| Error     | `--color-error-border`      | 0 0 0 2px rgba(229,72,77,0.16)      |
+| Disabled  | `--color-border-muted`      | none, opacity-50                    |
+
 ---
 
-## Spinner
+## Badge
 
-| Tamanho | px   | Uso                     |
-| ------- | ---- | ----------------------- |
-| xs      | 12px | Inline em texto         |
-| sm      | 16px | Dentro de botões        |
-| md      | 24px | Cards e painéis         |
-| lg      | 32px | Loading a nível de page |
-| xl      | 48px | Full-screen overlay     |
+```
+display: inline-flex, items-center
+padding: 1px 6px
+border-radius: --radius-xs (3px)
+font-size: text-xs
+font-weight: font-medium
+border: 1px solid
+```
 
-- SVG com `circle` + `stroke-dasharray` para arco giratório
-- Cor: `currentColor` (herda do contexto)
-- Velocidade: `animation: spin 700ms linear infinite`
+| Variant    | Bg                             | Text                      | Border                        |
+|------------|--------------------------------|---------------------------|-------------------------------|
+| `default`  | `rgba(255,255,255,0.06)`      | `--color-text-secondary`  | `rgba(255,255,255,0.08)`     |
+| `brand`    | `--color-brand-100`           | `--color-brand-300`       | `--color-brand-200`           |
+| `success`  | `--color-success-bg`          | `--color-success-text`    | `--color-success-border`      |
+| `warning`  | `--color-warning-bg`          | `--color-warning-text`    | `--color-warning-border`      |
+| `error`    | `--color-error-bg`            | `--color-error-text`      | `--color-error-border`        |
+
+---
+
+## Dropdown Menu
+
+```
+background: --color-bg-elevated (#23252A)
+border: 1px solid --color-border-strong
+border-radius: --radius-md (6px)
+box-shadow: --shadow-lg
+padding: 4px
+min-width: 160px
+z-index: 50
+```
+
+**Dropdown Item:**
+```
+height: 30px
+padding: 6px 8px
+border-radius: --radius-xs (3px)
+font-size: text-sm
+color: --color-text-primary
+display: flex, items-center, gap-2
+```
+
+| Estado  | Background                        |
+|---------|-----------------------------------|
+| Default | transparent                       |
+| Hover   | `rgba(255,255,255,0.06)`         |
+| Active  | `rgba(255,255,255,0.10)`         |
+| Danger  | `rgba(229,72,77,0.10)`, text `--color-error-text` |
+
+**Abre:** `opacity 0→1 + translateY -4px→0`, `150ms ease-out`
+**Fecha:** `opacity 1→0 + translateY 0→-4px`, `100ms ease-in`
+
+---
+
+## Avatar
+
+```
+border-radius: --radius-full
+background: --color-bg-elevated
+color: --color-text-secondary
+font-size: text-xs font-semibold
+display: flex, items-center, justify-center
+border: 1px solid --color-border-default
+```
+
+| Size   | Dimensions |
+|--------|-----------|
+| `xs`   | 20×20px   |
+| `sm`   | 24×24px   |
+| `md`   | 32×32px   |
+| `lg`   | 40×40px   |
 
 ---
 
 ## EmptyState
 
-**Propósito:** Comunicar ausência de conteúdo.
+```
+display: flex, flex-col, items-center, justify-center
+padding: 48px 24px
+text-align: center
+max-width: 360px
+margin: 0 auto
+```
 
-### Especificação Visual
-
-| Atributo    | Valor / Token                                             |
-| ----------- | --------------------------------------------------------- |
-| Ícone size  | 48px, `color-text-tertiary`                               |
-| Ícone mb    | `spacing-4` (16px)                                        |
-| Título font | `text-lg` (16px), `weight-semibold`, `color-text-primary` |
-| Título mb   | `spacing-2` (8px)                                         |
-| Desc font   | `text-base` (14px), `color-text-secondary`                |
-| Desc max-w  | 320px                                                     |
-| Alinhamento | centralizado (flex col, items-center)                     |
-| Padding     | `spacing-16` (64px) vertical                              |
-
----
-
-## ErrorState
-
-**Propósito:** Comunicar falha e oferecer recuperação.
-
-### Especificação Visual
-
-| Atributo       | Valor / Token                                        |
-| -------------- | ---------------------------------------------------- |
-| Banner bg      | `color-error-bg`                                     |
-| Banner border  | `1px solid color-error-border` (left: 4px)           |
-| Banner padding | `spacing-4` H / `spacing-3` V                        |
-| Banner radius  | `radius-md` (6px)                                    |
-| Ícone          | AlertCircle 20px, `color-error-text`, `mr spacing-3` |
-| Texto font     | `text-sm` (13px), `color-error-text`                 |
-| Retry btn      | Button ghost sm, `ml auto`                           |
+| Elemento   | Estilo                                                  |
+|------------|---------------------------------------------------------|
+| Icon       | 40×40px, `--color-text-disabled`, margin-bottom 16px    |
+| Title      | text-base font-semibold, `--color-text-primary`         |
+| Description| text-sm, `--color-text-secondary`, margin-top 4px       |
+| CTA Button | `primary` variant, margin-top 20px                      |
 
 ---
 
-## Toast / Notification (Radix UI Toast)
+## Skeleton
 
-**Propósito:** Feedback assíncrono de ações do sistema.
+```
+background: linear-gradient(90deg,
+  rgba(255,255,255,0.04) 0%,
+  rgba(255,255,255,0.08) 50%,
+  rgba(255,255,255,0.04) 100%
+)
+background-size: 200% 100%
+animation: shimmer 1.5s ease-in-out infinite
+border-radius: --radius-xs
+```
 
-### Especificação Visual
-
-| Atributo      | Valor / Token                 |
-| ------------- | ----------------------------- |
-| Width         | 320px mínimo / 400px máximo   |
-| Padding       | `spacing-4` H / `spacing-3` V |
-| Border radius | `radius-lg` (8px)             |
-| Shadow        | `shadow-xl`                   |
-| Background    | `color-bg-elevated`           |
-| Border-left   | 4px solid [cor semântica]     |
-| Z-index       | 999                           |
-| Auto-dismiss  | 4000ms (suspenso ao hover)    |
-
-### Variantes
-
-| Tipo    | Ícone Lucide  | Border-left color      |
-| ------- | ------------- | ---------------------- |
-| success | CheckCircle   | `color-success-border` |
-| error   | XCircle       | `color-error-border`   |
-| warning | AlertTriangle | `color-warning-border` |
-| info    | Info          | `color-info-border`    |
+Shimmer keyframe: `from { background-position: 200% 0 } to { background-position: -200% 0 }`
 
 ---
 
-## Dialog / Modal (Radix UI Dialog)
+## Toast / Notification
 
-**Propósito:** Ação ou confirmação que requer foco total.
-**Localização:** Confirmações de deleção, ações destrutivas no CMS.
+```
+background: --color-bg-elevated (#23252A)
+border: 1px solid --color-border-strong
+border-radius: --radius-md
+box-shadow: --shadow-lg
+padding: 12px 14px
+max-width: 360px
+display: flex, gap-3, items-start
+```
 
-### Especificação Visual
-
-| Atributo        | Valor / Token                              |
-| --------------- | ------------------------------------------ |
-| Overlay bg      | `color-bg-overlay` (`rgba(17,24,39,0.5)`)  |
-| Content bg      | `color-bg-default`                         |
-| Content width   | 480px (sm) / 560px (md) / 640px (lg)       |
-| Content padding | `spacing-6` (24px)                         |
-| Content radius  | `radius-xl` (12px)                         |
-| Content shadow  | `shadow-xl`                                |
-| Title font      | `text-lg` (16px), `weight-semibold`        |
-| Body font       | `text-base` (14px), `color-text-secondary` |
-| Footer justify  | `flex-end`                                 |
-| Z-index         | 50                                         |
-
-### Micro-interação
-
-- **Content enter:** `opacity 0→1, scale(0.96)→1, translateY(-8px)→0` — `duration-slow` (300ms) — `ease-spring`
-- **Content exit:** `opacity 1→0, scale(1)→0.96` — `duration-normal` — `ease-in`
+**Enter:** `translateY(100%) → translateY(0)`, `200ms ease-out`
+**Exit:** `opacity 1→0 + translateY(0) → translateY(8px)`, `150ms ease-in`
 
 ---
 
-## Dropdown Menu (Radix UI DropdownMenu)
+## Modal / Dialog
 
-**Propósito:** Ações contextuais em lista compacta.
-**Localização:** SectionListItem (editar, arquivar, deletar), SubItemListItemCms.
+```
+backdrop: --color-bg-backdrop, blur(4px)
+panel: background --color-bg-overlay (#2D2E31)
+       border: 1px solid --color-border-strong
+       border-radius: --radius-lg (8px)
+       box-shadow: --shadow-xl
+       max-w: 480px (sm), 560px (md), 720px (lg)
+       padding: 24px
+```
 
-### Especificação Visual
+**Enter:** `scale 0.97→1 + opacity 0→1`, `200ms ease-out`
+**Exit:** `scale 1→0.97 + opacity 1→0`, `150ms ease-in`
 
-| Atributo       | Valor / Token                      |
-| -------------- | ---------------------------------- |
-| Content bg     | `color-bg-elevated`                |
-| Content shadow | `shadow-lg`                        |
-| Content radius | `radius-lg` (8px)                  |
-| Content min-w  | 180px                              |
-| Item height    | 32px                               |
-| Item padding   | `spacing-3` H / `spacing-1.5` V    |
-| Item font      | `text-sm` (13px), `weight-regular` |
-| Item hover bg  | `color-bg-subtle`                  |
-| Z-index        | 50                                 |
-
-### Variantes de Item
-
-| Variante     | Cor texto             | Hover bg          |
-| ------------ | --------------------- | ----------------- |
-| default      | `color-text-primary`  | `color-bg-subtle` |
-| destrutivo   | `color-error-text`    | `color-error-bg`  |
-| desabilitado | `color-text-disabled` | none              |
-
----
-
-## Badge / StatusBadge
-
-**Propósito:** Indicador visual compacto de estado, categoria ou contagem.
-
-### Especificação Visual
-
-| Atributo       | Valor / Token                     |
-| -------------- | --------------------------------- |
-| Height         | 20px                              |
-| Padding        | `spacing-2` H / `spacing-0.5` V   |
-| Border radius  | `radius-full` (9999px)            |
-| Fonte          | `text-xs` (12px), `weight-medium` |
-| Letter-spacing | `wide` (0.025em)                  |
-| Dot size       | 6px × 6px, `radius-full`          |
-
-### Variantes
-
-| Variante | Background         | Texto                  | Dot color |
-| -------- | ------------------ | ---------------------- | --------- |
-| active   | `color-success-bg` | `color-success-text`   | `#10B981` |
-| inactive | `color-bg-subtle`  | `color-text-secondary` | `#9CA3AF` |
-| warning  | `color-warning-bg` | `color-warning-text`   | `#F59E0B` |
-| error    | `color-error-bg`   | `color-error-text`     | `#EF4444` |
-| info     | `color-info-bg`    | `color-info-text`      | `#3B82F6` |
-| brand    | `color-brand-100`  | `color-text-brand`     | —         |
-| neutral  | `color-bg-subtle`  | `color-text-tertiary`  | —         |
-
----
-
-## Tag
-
-**Propósito:** Rótulo removível ou de categorização.
-**Localização:** Filtros, metadata de documentos.
-
-### Especificação Visual
-
-| Atributo      | Valor / Token                     |
-| ------------- | --------------------------------- |
-| Height        | 22px                              |
-| Padding       | `spacing-2` H / `spacing-1` V     |
-| Border        | `1px solid color-border-default`  |
-| Border radius | `radius-xs` (2px)                 |
-| Fonte         | `text-xs` (12px), `weight-medium` |
-| Background    | `color-bg-subtle`                 |
-| Cor texto     | `color-text-secondary`            |
-
----
-
-## Tooltip (Radix UI Tooltip)
-
-**Propósito:** Informação contextual ao hover.
-**Localização:** Icon-only buttons, NavLinks com sidebar colapsada.
-
-### Especificação Visual
-
-| Atributo      | Valor / Token                               |
-| ------------- | ------------------------------------------- |
-| Background    | `#1F2937` (escuro fixo)                     |
-| Cor texto     | `color-text-inverse`                        |
-| Fonte         | `text-xs` (12px), `weight-medium`           |
-| Padding       | `spacing-1.5` H (6px) / `spacing-1` V (4px) |
-| Border radius | `radius-sm` (4px)                           |
-| Max-width     | 200px                                       |
-| Delay show    | 400ms                                       |
-| Z-index       | 100                                         |
-
-### Micro-interação
-
-- **Enter:** `opacity 0→1, scale(0.96)→scale(1)` — `duration-fast` (100ms) — `ease-out`
-
----
-
-## Checkbox (Radix UI Checkbox)
-
-| Atributo      | Valor / Token                     |
-| ------------- | --------------------------------- |
-| Size          | 16px × 16px                       |
-| Border        | `1.5px solid color-border-strong` |
-| Border radius | `radius-xs` (2px)                 |
-
-| Estado    | Background         | Indicator             |
-| --------- | ------------------ | --------------------- |
-| Unchecked | `color-bg-default` | oculto                |
-| Checked   | `color-brand-500`  | checkmark branco 12px |
-| Hover     | `color-brand-50`   | —                     |
-
----
-
-## Toggle / Switch (Radix UI Switch)
-
-| Atributo     | Valor / Token |
-| ------------ | ------------- |
-| Track width  | 36px          |
-| Track height | 20px          |
-| Thumb size   | 16px × 16px   |
-
-| Estado | Track background  | Thumb position |
-| ------ | ----------------- | -------------- |
-| Off    | `color-bg-muted`  | left: 2px      |
-| On     | `color-brand-500` | left: 18px     |
-
-### Micro-interação
-
-- **Thumb:** `left 2px → 18px` — `duration-normal` (200ms) — `ease-spring`
-
----
-
-## Divider
-
-| Variante      | Especificação                                      |
-| ------------- | -------------------------------------------------- |
-| Horizontal    | height: 1px, width: 100%, bg: `color-border-muted` |
-| Vertical      | width: 1px, height: 100%, bg: `color-border-muted` |
-| Margin padrão | `spacing-4` (16px) vertical                        |

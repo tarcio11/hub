@@ -16,7 +16,7 @@
 | Markdown (Editor)       | @uiw/react-md-editor             | Editor WYSIWYG para CMS                  |
 | Ícones                  | Lucide Icons                     | Alinhado ao estilo Linear                |
 | Tipografia              | Inter (sans-serif)               | Consistente com referência Linear        |
-| Tema                    | Light mode fixo                  | Dark mode fora de escopo v1              |
+| Tema                    | Dark mode fixo            | App 100% escuro — sem toggle light/dark
 | Deploy                  | Docker (standalone com SSR)      | Container separado; output: standalone   |
 
 ---

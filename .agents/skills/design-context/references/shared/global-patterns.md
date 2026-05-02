@@ -1,75 +1,139 @@
-# Padrões de Interação Globais — Team Hub
+# Global Patterns — Team Hub v4.0
 
-## Toasts (Notificações)
+---
 
-- **Posição:** `bottom-right`, `spacing-6` (24px) das bordas da viewport
-- **Stack:** múltiplos toasts empilham verticalmente com `spacing-2` entre eles; mais recente no topo
-- **Enter:** `translateX(calc(100% + 24px))→translateX(0), opacity 0→1` — `duration-slow` (300ms) — `ease-spring`
-- **Exit:** `translateX(0)→translateX(calc(100% + 24px)), opacity 1→0` — `duration-normal` (200ms) — `ease-in`
-- **Auto-dismiss:** 4000ms; pausado quando cursor está sobre o toast
-- **Progress bar:** `width: 100%→0%` linear em 4000ms, `height: 2px`, cor semântica da variante
-- **Z-index:** 999 (acima de modais em z: 50)
+## Padrão de Navegação
 
-## Modals / Dialogs
+### App Shell
+- Sidebar fixa 240px à esquerda, sempre visível
+- Content area fluida com `overflow-y: auto`
+- URL é a fonte de verdade para estado ativo na sidebar e tabs
 
-- **Abertura:** focus trap ativado imediatamente; `body: overflow: hidden`
-- **Primeiro foco:** primeiro elemento interativo dentro do dialog
-- **Dismiss:** tecla Escape ou click no overlay fecha; body scroll retorna
-- **Backdrop:** `color-bg-overlay` com `backdrop-filter: blur(2px)` opcional
-- **Enter:** overlay e content animam simultaneamente (`duration-slow`, `ease-spring`)
-- **Exit:** content sai primeiro, overlay logo depois (50ms delay) — `duration-normal`, `ease-in`
-- **ARIA:** `role="dialog"`, `aria-modal="true"`, `aria-labelledby` apontando para o título
+### Sidebar — Active State
+- Item ativo determinado por `pathname` (Next.js `usePathname`)
+- `/` → "Projetos" ativo
+- `/sections/[slug]` → slug correspondente ativo na sidebar (se listado)
+- `/cms/*` → "CMS" ativo
+- `/search` → "Busca" ativo
 
-## Erros Globais
+### Tab System — Padrão Dinâmico
+- Tab ativa determinada por `?tab=` query param
+- Ausência de param → primeira tab da `EntityConfig.tabs[]` como default
+- Transição de tab: content fade `opacity 0→1` em `100ms ease-out`, sem reload de página
+- URL é atualizada com `router.push` para compartilhamento
 
-| Cenário                   | Tratamento                                                               |
-| ------------------------- | ------------------------------------------------------------------------ |
-| Erro de API 4xx           | Toast error com mensagem específica ("Não autorizado", "Não encontrado") |
-| Erro de API 5xx           | Toast error + ErrorState banner inline na tela relevante                 |
-| Erro de rede              | Toast warning "Sem conexão — verifique sua internet"                     |
-| Erro de validação de form | Inline (helper text vermelho por campo) — sem toast                      |
-| Rota 404                  | Tela 404 dedicada (fora do shell da aplicação)                           |
-| Error boundary React      | Fallback full-page com ErrorState + botão "Recarregar"                   |
+---
 
-## Padrão de Loading
+## Loading States
 
-| Cenário                                  | Solução                                                               |
-| ---------------------------------------- | --------------------------------------------------------------------- |
-| Primeiro carregamento de dados de página | Skeleton (shape-preserving, shimmer)                                  |
-| Refetch / revalidação silenciosa         | Spinner 16px no topo da lista ou badge "Atualizando..."               |
-| Submit de formulário                     | Botão em loading state (spinner 16px), form com `pointer-events-none` |
-| Transição de página                      | Opcional: spinner no breadcrumb ou fade-out da página anterior        |
+### Page Loading — Skeleton Map
 
-**Regra:** Use Skeleton quando a shape do conteúdo é conhecida antecipadamente. Use Spinner quando a shape é dinâmica ou o tempo esperado é < 300ms.
-
-## Hover States Globais
-
-- **Timing:** `duration-fast` (100ms) para todos os hovers
-- **Easing:** `ease-in-out`
-- **Elevação de cards:** `shadow-sm → shadow-md` + `translateY(-1px)`
-- **Links de texto:** cor muda para `color-text-brand`; underline aparece no hover
-- **Botões:** background escurece um step na escala do token de cor
-- **Itens de lista:** background → `color-bg-subtle`
-
-## Focus States Globais
-
-```css
-:focus-visible {
-  outline: 2px solid var(--color-border-focus); /* #5E6AD2 */
-  outline-offset: 2px;
-  border-radius: inherit;
-}
+**Projects Index:**
+```
+Header skeleton: w-32 h-6 (título) + w-20 h-4 (subtítulo)
+Row skeletons: 5×
+  - checkbox: w-4 h-4
+  - nome: w-48 h-4 + w-32 h-3 (descrição)
+  - status: w-20 h-5 (badge)
+  - recursos: w-8 h-4 (número)
+  - links: w-8 h-4
 ```
 
-- **Sempre visível** em navegação por teclado (`:focus-visible`, não `:focus`)
-- **Nunca** remova o focus ring sem substituir por alternativa equivalente
-- **Na sidebar (dark):** focus ring usa `rgba(129, 140, 248, 0.6)` (`color-sidebar-text-brand` com opacidade)
+**Project Detail:**
+```
+Project header: w-8 h-8 (icon) + w-64 h-7 (nome) + w-96 h-4 (descrição)
+Tab bar: 5 tabs w-20 h-4 cada
+Tab content: depende da tab
+```
 
-## Links Externos
+Skeleton padrão: `animate-shimmer` (ver global-components → Skeleton).
 
-- **Ícone:** `ExternalLink` (Lucide, 14px) à direita do texto
-- **Target:** `target="_blank"`
-- **Rel:** `rel="noopener noreferrer"`
-- **Hover:** ícone `translateX(2px)` — `duration-fast` — `ease-out`
-- **Cor:** `color-text-brand` com underline sutil
-- **Acessibilidade:** `aria-label="[texto] (abre em nova aba)"` quando necessário
+### Inline Loading
+- Botões com ação assíncrona: substituir label por `<Spinner size={14} />` + desabilitar
+- Spinner: círculo `border-2 border-white/20 border-t-white/80`, `animate-spin`, 14–16px
+
+---
+
+## Empty States por Contexto
+
+| Tela / Tab          | Ícone    | Título                    | Subtítulo                             | CTA                    |
+|---------------------|----------|---------------------------|---------------------------------------|------------------------|
+| Projects — vazio    | FolderOpen | Nenhum projeto ainda    | Crie o primeiro projeto do hub        | + Novo projeto         |
+| Tab Architecture    | Layers   | Sem arquitetura            | Adicione docs de arquitetura via CMS  | Ir para CMS            |
+| Tab Documentation   | FileText | Sem documentação           | Adicione documentação via CMS         | Ir para CMS            |
+| Tab Repository      | GitBranch| Sem repositórios           | Adicione links de repositório via CMS | Ir para CMS            |
+| Tab Resources       | Link2    | Sem recursos               | Adicione recursos via CMS             | Ir para CMS            |
+| Search — sem query  | Search   | Busque no hub              | Encontre projetos, docs e recursos    | — (sem CTA)            |
+| Search — sem result | SearchX  | Nada encontrado            | Tente outros termos                   | — (sem CTA)            |
+
+---
+
+## Error States
+
+**Erro de rede/servidor:**
+```
+Banner no topo da content area
+bg: --color-error-bg
+border-bottom: 1px solid --color-error-border
+padding: 10px 32px
+text: --color-error-text text-sm
+ação: botão ghost "Tentar novamente"
+```
+
+**Not Found (404):** ver `not-found.md`.
+
+**Erro inline em formulário:**
+```
+border do input: --color-error-border
+mensagem abaixo do input: text-xs --color-error-text, margin-top 4px
+```
+
+---
+
+## Modal / Dialog — Padrão de Uso
+
+1. Backdrop: `--color-bg-backdrop` com `blur(4px)`, fecha modal ao clicar
+2. Fechar: botão X top-right + tecla `Escape`
+3. Enter: `scale 0.97→1 + opacity 0→1`, `200ms ease-out`
+4. Exit: `scale 1→0.97 + opacity 1→0`, `150ms ease-in`
+5. Scroll interno se conteúdo ultrapassar `80vh`
+6. Footer com ações: sempre `justify-end`, gap-2, bouton primário último
+
+---
+
+## Toast — Padrão de Posicionamento
+
+- Posição: `bottom-right`, `margin: 16px`
+- Stack: máximo 3 toasts visíveis; mais antigo sai primeiro
+- Auto-dismiss: 4s (info/success), 6s (warning), 8s (error) ou manual
+- Enter: slide-up from bottom + `opacity 0→1`, `200ms ease-out`
+- Exit: fade + slide-down, `150ms ease-in`
+
+---
+
+## Hover em Rows/Items — Padrão Global
+
+Todo elemento clicável de lista (ProjectListRow, ResourceRow, SidebarItem):
+- `transition: background 100ms ease-out`
+- Hover: mostrar ações contextuais (ícones) com `opacity 0→1 100ms`
+- Cursor: `pointer`
+- Não usar `outline` nativo — usar ring customizado em focus
+
+---
+
+## Foco / Acessibilidade
+
+- Focus ring: `outline: 2px solid --color-border-focus; outline-offset: 1px`
+- Ordem de tab: sidebar → main content → actions
+- ARIA: `role="navigation"` na sidebar, `role="main"` no content, `role="tablist"` nas tabs
+- Contraste WCAG AA: `#F7F8F8` sobre `#08090A` = 18.4:1 ✅ | `#8A8F98` sobre `#08090A` = 5.2:1 ✅ | brand `#5E6AD2` sobre `#08090A` = 4.6:1 ✅
+
+---
+
+## Atalhos de Teclado Globais
+
+| Atalho    | Ação                         |
+|-----------|------------------------------|
+| `/`       | Focar barra de busca         |
+| `Escape`  | Fechar modal/dropdown aberto |
+
