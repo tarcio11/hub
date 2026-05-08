@@ -1,0 +1,333 @@
+{
+  "layout": {
+    "title": "Hub — Hub de Documentação",
+    "description": "Hub centralizado de integração para Google Drive, GitHub, Kanbanize e arquivos locais."
+  },
+  "sidebar": {
+    "searchLabel": "Pesquisar (⌘K)",
+    "workspace": "Espaço de trabalho",
+    "projects": "Projetos",
+    "initiatives": "Iniciativas",
+    "primary": "Principal"
+  },
+  "commandMenu": {
+    "placeholder": "Pesquisar projetos, docs, repositórios…",
+    "noResults": "Nenhum resultado encontrado.",
+    "navigate": "Navegar",
+    "projects": "Projetos",
+    "projectsLoading": "Carregando projetos…",
+    "projectsLoadError": "Nao foi possivel carregar os projetos.",
+    "initiatives": "Iniciativas",
+    "initiativesLoading": "Carregando iniciativas…",
+    "initiativesLoadError": "Nao foi possivel carregar as iniciativas."
+  },
+  "statusIcons": {
+    "status": {
+      "backlog": "Backlog",
+      "planned": "Planejado",
+      "inProgress": "Em andamento",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
+    },
+    "health": {
+      "onTrack": "No prazo",
+      "atRisk": "Em risco",
+      "offTrack": "Fora do prazo",
+      "noUpdate": "Sem atualização"
+    },
+    "priority": {
+      "noPriority": "Sem prioridade",
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta",
+      "urgent": "Urgente"
+    },
+    "integration": {
+      "googleDrive": "Google Drive",
+      "gitHub": "GitHub",
+      "kanbanize": "Kanbanize",
+      "localFile": "Arquivo local"
+    }
+  },
+  "projects": {
+    "crumb": "Projetos",
+    "title": "Projetos",
+    "newProject": "Novo projeto",
+    "newProjectDescription": "Crie um projeto real no backend e entre direto na visão detalhada assim que o registro for salvo.",
+    "colName": "Nome",
+    "colHealth": "Saúde",
+    "colPriority": "Prioridade",
+    "colLead": "Responsável",
+    "colTargetDate": "Data alvo",
+    "colDocs": "Docs",
+    "colStatus": "Status",
+    "form": {
+      "nameLabel": "Nome",
+      "slugLabel": "Slug (opcional)",
+      "slugPlaceholder": "gerado automaticamente se vazio",
+      "summaryLabel": "Resumo",
+      "descriptionLabel": "Descrição",
+      "statusLabel": "Status inicial",
+      "statusPlaceholder": "Usar padrão do backend",
+      "priorityLabel": "Prioridade inicial",
+      "priorityPlaceholder": "Usar padrão do backend",
+      "targetDateLabel": "Data alvo",
+      "leadNameLabel": "Responsável",
+      "leadInitialsLabel": "Iniciais",
+      "leadEmailLabel": "E-mail do responsável"
+    }
+  },
+  "initiatives": {
+    "crumb": "Iniciativas",
+    "title": "Iniciativas",
+    "colName": "Nome",
+    "colHealth": "Saúde",
+    "colOwner": "Responsável",
+    "colContributors": "Pessoas",
+    "colTargetDate": "Data alvo",
+    "colBlockers": "Bloqueios",
+    "colProgress": "Progresso"
+  },
+  "initiativeLayout": {
+    "tabOverview": "Visão geral",
+    "tabWork": "Trabalho",
+    "tabDocumentation": "Documentação"
+  },
+  "initiativeOverview": {
+    "properties": "Propriedades",
+    "contributors": "Contribuidores",
+    "contributorsEmpty": "Nenhum colaborador vinculado ainda.",
+    "delivery": "Entrega",
+    "description": "Descrição",
+    "ownerValue": "Owner: {name}",
+    "deadlineValue": "Prazo: {date}",
+    "blockersValue": "{count, plural, one {# bloqueio ativo} other {# bloqueios ativos}}",
+    "taskCountValue": "{count, plural, one {# tarefa mapeada} other {# tarefas mapeadas}}",
+    "completedTasks": "concluídas",
+    "inProgressTasks": "em andamento",
+    "relatedProject": "Projeto relacionado",
+    "relatedProjectSubtitle": "Contexto opcional conectado a esta iniciativa.",
+    "relatedProjectLead": "Responsável: {name}",
+    "relatedProjectProgress": "Progresso do projeto",
+    "relatedProjectEmptyTitle": "Nenhum projeto relacionado",
+    "relatedProjectEmptyDescription": "Conecte um projeto quando esta iniciativa depender de um fluxo operacional específico.",
+    "openProject": "Abrir projeto",
+    "noDeadline": "Sem data alvo"
+  },
+  "initiativeWork": {
+    "title": "Trabalho",
+    "subtitle": "Execução, progresso e responsabilidades para {initiative}.",
+    "progressTitle": "Progresso da iniciativa",
+    "progressSubtitle": "{completed} de {total} tarefas concluídas",
+    "totalTasks": "Total de tarefas",
+    "completedTasks": "Concluídas",
+    "inProgressTasks": "Em andamento",
+    "blockedTasks": "Bloqueadas",
+    "workloadTitle": "Carga de trabalho",
+    "workloadSubtitle": "Quem está puxando cada frente nesta iniciativa.",
+    "ownerLabel": "Owner",
+    "contributorLabel": "Contributor",
+    "assignedTasks": "tarefas atribuídas",
+    "supportingTasks": "frentes de apoio",
+    "taskListTitle": "Lista de tarefas",
+    "taskListSubtitle": "Status, assignees, datas e bloqueios da execução atual.",
+    "assigneeValue": "Assignee: {name}",
+    "dueDateValue": "Prazo: {date}",
+    "contributorsLabel": "Contribuidores",
+    "blockersLabel": "Bloqueios",
+    "noBlockers": "Sem bloqueios registrados.",
+    "noDueDate": "Sem data prevista",
+    "emptyTitle": "Nenhuma tarefa registrada",
+    "emptyDescription": "Adicione tarefas a esta iniciativa para acompanhar progresso e responsáveis.",
+    "status": {
+      "planned": "Planejado",
+      "in-progress": "Em andamento",
+      "completed": "Concluído",
+      "blocked": "Bloqueado"
+    }
+  },
+  "initiativeDocumentation": {
+    "title": "Documentação",
+    "subtitle": "Referências e conteúdo de apoio para {initiative}.",
+    "emptyTitle": "Nenhuma documentação disponível",
+    "emptyDescription": "Adicione markdown ou links externos para transformar esta aba em uma fonte viva de contexto.",
+    "authorBy": "por {author}"
+  },
+  "projectLayout": {
+    "tabOverview": "Visão geral",
+    "tabActivity": "Atividade",
+    "tabDocumentation": "Documentação",
+    "tabArchitecture": "Arquitetura",
+    "tabRepositories": "Repositórios"
+  },
+  "projectOverview": {
+    "description": "Descrição",
+    "progress": "Progresso",
+    "complete": "% concluído",
+    "issues": "issues",
+    "docs": "docs",
+    "milestone": "Marco",
+    "addMilestoneTitle": "Adicionar marco",
+    "addMilestoneDescription": "Registre um novo marco visível na visão geral do projeto.",
+    "milestonesEmpty": "Nenhum marco registrado ainda.",
+    "milestoneCta": "Adicionar marco",
+    "milestoneStatus": {
+      "planned": "Planejado",
+      "in-progress": "Em andamento",
+      "completed": "Concluído",
+      "blocked": "Bloqueado"
+    },
+    "milestoneForm": {
+      "titleLabel": "Título",
+      "descriptionLabel": "Descrição",
+      "statusLabel": "Status",
+      "dueDateLabel": "Data prevista"
+    }
+  },
+  "projectActivity": {
+    "newComment": "Novo comentário",
+    "comment": "Comentário",
+    "update": "Atualização",
+    "placeholder": "Deixe um comentário…",
+    "submit": "Comentar",
+    "react": "Reagir",
+    "createdProject": "criou o projeto",
+    "commentTargetLabel": "Atualização alvo",
+    "commentModeDescription": "Os comentários são adicionados a uma atualização existente do histórico.",
+    "updateBodyLabel": "Atualização",
+    "commentBodyLabel": "Comentário",
+    "healthSnapshotLabel": "Saúde registrada",
+    "submitUpdate": "Publicar atualização",
+    "submitComment": "Adicionar comentário",
+    "threadTitle": "Linha do tempo",
+    "threadDescription": "Atualizações, comentários e reações persistidos pelo backend do projeto.",
+    "commentsTitle": "Comentários",
+    "commentsCountLabel": "comentários"
+  },
+  "projectDocumentation": {
+    "title": "Documentação",
+    "subtitle": "Todas as referências para",
+    "upload": "Enviar",
+    "addLink": "Adicionar link",
+    "emptyTitle": "Nenhum documento disponível",
+    "emptyDescription": "Adicione um link ou faça upload para preencher a documentação deste projeto.",
+    "authorBy": "por {author}",
+    "linkDialog": {
+      "title": "Adicionar link de documentação",
+      "description": "Registre uma referência externa para a aba de documentação deste projeto.",
+      "titleLabel": "Título",
+      "sourceLabel": "Origem",
+      "urlLabel": "URL",
+      "authorLabel": "Autor",
+      "updatedAtLabel": "Atualizado em"
+    },
+    "uploadDialog": {
+      "title": "Enviar documento",
+      "description": "Faça upload de um arquivo para manter a documentação vinculada ao projeto.",
+      "fileLabel": "Arquivo",
+      "titleLabel": "Título (opcional)",
+      "authorLabel": "Autor",
+      "updatedAtLabel": "Atualizado em"
+    }
+  },
+  "docViewer": {
+    "tocTitle": "Nesta página",
+    "tocLabel": "Nesta página",
+    "navLabel": "Navegação da documentação"
+  },
+  "projectRepositories": {
+    "title": "Repositórios",
+    "emptyTitle": "Nenhum repositório vinculado",
+    "emptyDescription": "Vincule snapshots de repositórios sincronizados para acompanhar branches, estrelas e pull requests deste projeto.",
+    "linkRepo": "Vincular repositório",
+    "subtitleSnapshot": "Repositórios sincronizados para {projectName}. Métricas e branches refletem o último snapshot disponível.",
+    "stars": "Estrelas",
+    "openPRs": "Pull requests abertos",
+    "openPRsCount": "{count} abertos",
+    "defaultBranch": "Branch padrão",
+    "linkDialog": {
+      "title": "Vincular repositório",
+      "description": "Adicione um snapshot de repositório já sincronizado para este projeto.",
+      "orgLabel": "Organização",
+      "nameLabel": "Nome do repositório",
+      "urlLabel": "URL",
+      "descriptionLabel": "Descrição",
+      "defaultBranchLabel": "Branch padrão",
+      "lastSyncedAtLabel": "Última sincronização",
+      "starsLabel": "Estrelas",
+      "openPrsLabel": "Pull requests abertos"
+    }
+  },
+  "projectArchitecture": {
+    "title": "Arquitetura",
+    "subtitle": "Diagramas, especificações e decisões estruturais…",
+    "emptyTitle": "Nenhuma nota de arquitetura ainda",
+    "emptyDescription": "Registre diagramas, RFCs e decisões estruturais para documentar a arquitetura atual do projeto.",
+    "addNote": "Adicionar nota",
+    "noteDialog": {
+      "title": "Adicionar nota de arquitetura",
+      "description": "Registre diagramas, RFCs e decisões estruturais para o projeto.",
+      "titleLabel": "Título",
+      "summaryLabel": "Resumo",
+      "sourceLabel": "Origem",
+      "updatedAtLabel": "Atualizado em"
+    }
+  },
+  "projectProperties": {
+    "properties": "Propriedades",
+    "targetDate": "Data alvo",
+    "moreProperties": "Mais propriedades",
+    "resources": "Recursos",
+    "addDocument": "Adicionar documento ou link…"
+  },
+  "latestUpdate": {
+    "title": "Última atualização",
+    "update": "Atualizar",
+    "comment": "Comentário",
+    "addReaction": "Adicionar reação"
+  },
+  "projectAsync": {
+    "listLoadingTitle": "Carregando projetos",
+    "listLoadingDescription": "Buscando a visão mais recente do backend para a lista de projetos.",
+    "listErrorTitle": "Não foi possível carregar os projetos",
+    "listErrorDescription": "Tente novamente para buscar os dados do backend.",
+    "detailLoadingTitle": "Carregando projeto",
+    "detailLoadingDescription": "Sincronizando visão geral, atividade, documentação, repositórios e arquitetura.",
+    "detailErrorTitle": "Não foi possível carregar este projeto",
+    "detailErrorDescription": "Tente novamente para buscar os dados mais recentes do backend.",
+    "retry": "Tentar novamente"
+  },
+  "projectMutations": {
+    "cancel": "Cancelar",
+    "create": "Criar",
+    "creating": "Criando...",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "add": "Adicionar",
+    "adding": "Adicionando...",
+    "link": "Vincular",
+    "linking": "Vinculando...",
+    "upload": "Enviar",
+    "uploading": "Enviando...",
+    "success": {
+      "projectCreated": "Projeto criado com sucesso.",
+      "milestoneCreated": "Marco adicionado com sucesso.",
+      "updateCreated": "Atualização publicada com sucesso.",
+      "commentCreated": "Comentário adicionado com sucesso.",
+      "reactionCreated": "Reação registrada com sucesso.",
+      "documentLinkCreated": "Link de documentação adicionado com sucesso.",
+      "documentUploaded": "Documento enviado com sucesso.",
+      "repositoryLinked": "Repositório vinculado com sucesso.",
+      "architectureNoteCreated": "Nota de arquitetura adicionada com sucesso."
+    },
+    "errors": {
+      "validation": "Revise os campos obrigatórios e tente novamente.",
+      "conflict": "Já existe um registro com esses dados.",
+      "notFound": "O recurso de destino não foi encontrado.",
+      "generic": "Não foi possível concluir esta ação agora."
+    }
+  },
+  "pageHeader": {
+    "breadcrumb": "Navegação estrutural"
+  }
+}
